@@ -11,6 +11,10 @@ function TodoApp({}:Props) {
   const [editText, setEditText] = useState("");
 
   useEffect(()=>{
+    document.title = "Dwarka Todo App";
+  })
+
+  useEffect(()=>{
       const storedTasks = localStorage.getItem("tasks");
       const storedDone = localStorage.getItem("done");
       console.log("Loading task from localStorage",storedTasks);
