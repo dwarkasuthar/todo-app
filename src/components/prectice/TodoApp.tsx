@@ -78,19 +78,20 @@ function TodoApp({}:Props) {
       setDone([]);
       setEditingIndex(null);
       setEditText("");
+      alert("All tasks cleared successfully!");
     }
   };
 
   return (
     <>
-      <section className="min-h-screen flex justify-center px-4 py-6">
-      <div className="w-full max-w-lg rounded-3xl bg-white/10 backdrop-blur-2xl border border-white/20 shadow-[0_0_60px_rgba(56,189,248,0.3)] p-8 transform transition-all duration-500 hover:scale-105">
+      <section className="min-h-screen flex justify-center items-center px-4 py-4 sm:py-18  hover:scale-102 transition-all duration-300">
+      <div className="w-full max-w-sm sm:max-w-md rounded-3xl bg-white/15 backdrop-blur-md border border-white/10 shadow-lg p-6 sm:p-8 overflow-hidden">
         <h1
-          className="font-extrabold mb-8 rounded-2xl bg-clip-text text-transparent bg-linear-to-r from-cyan-500 to-pink-500 text-center text-3xl tracking-widest hover:scale-110 transition-all duration-300 cursor-pointer uppercase"
+          className="font-extrabold text-transparent bg-clip-text bg-linear-to-r from-cyan-500 to-pink-500 text-center text-2xl sm:text-3xl mb-6 tracking-widest"
         >
           TODO APP
         </h1>
-        <div className="flex flex-col sm:flex-row gap-3 mb-6 justify-center">
+        <div className="flex flex-col sm:flex-row gap-3 mb-6 justify-center items-center">
           <input
             type="text"
             placeholder="what's your plan today?"
@@ -156,13 +157,13 @@ function TodoApp({}:Props) {
           <div className="flex gap-2">
             <button
               onClick={() => handleEdit(Index)}
-              className="text-2xl text-yellow-400 hover:text-yellow-300 transition-all duration-200 hover:scale-110"
+              className="p-2 rounded-full hover:bg-yellow-500/20 transition-all duration-200  text-yellow-400 hover:scale-110 text-xl"
             >
               <MdEdit />
             </button>
             <button
               onClick={() => handleDelete(Index)}
-              className="text-2xl text-red-400 hover:text-red-600 transition-all duration-200 hover:scale-110"
+              className="p-2 rounded-full hover:bg-red-500/20 transition-all duration-200 text-red-400 hover:scale-110 text-xl"
             >
               <MdDeleteForever />
             </button>
@@ -191,7 +192,7 @@ function TodoApp({}:Props) {
         </div>
 
         <div className="mt-4 text-center">
-          <span className=" text-white text-xl font-bold cursor-pointer  active:scale-110" onClick={handleClearAll}>
+          <span className=" mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200" onClick={handleClearAll}>
             Clear All
           </span>
         </div>
