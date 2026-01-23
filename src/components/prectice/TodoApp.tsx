@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MdDeleteForever, MdEdit } from "react-icons/md";
 import { IoMdAdd, IoMdCheckmarkCircle } from "react-icons/io";
+import Loading from "./Loading";
 
 type Props={}
 function TodoApp({}:Props) {
@@ -9,6 +10,7 @@ function TodoApp({}:Props) {
   const [done, setDone] = useState<boolean[]>([]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
+  const [loading,setLoading] = useState(true);
 
   useEffect(()=>{
     document.title = "Dwarka Todo App";
@@ -89,6 +91,7 @@ function TodoApp({}:Props) {
 
   return (
     <>
+        
       <section className="min-h-screen flex justify-center items-center px-4 py-4 sm:py-18  hover:scale-102 transition-all duration-300">
       <div className="w-full max-w-sm sm:max-w-md rounded-3xl bg-white/15 backdrop-blur-md border border-white/10 shadow-lg p-6 sm:p-8 overflow-hidden">
         <h1
