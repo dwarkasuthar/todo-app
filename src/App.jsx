@@ -1,12 +1,10 @@
 import './App.css'
-// import Calculator1 from './components/prectice/Calculator1.jsx'
-import TodoApp from './components/prectice/TodoApp.js'
+import Calculator1 from './components/prectice/Calculator1.jsx'
 function App() {
   return (
     <>
      <section>
-      <TodoApp/>
-      {/* <Calculator1/> */}
+      <Calculator1/>
      </section>
     </>
   )

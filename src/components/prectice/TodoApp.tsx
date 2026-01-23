@@ -12,6 +12,7 @@ function TodoApp({}:Props) {
 
   useEffect(()=>{
     document.title = "Dwarka Todo App";
+    
   })
 
   useEffect(()=>{
