@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { MdDeleteForever, MdEdit } from "react-icons/md";
 import { IoMdAdd, IoMdCheckmarkCircle } from "react-icons/io";
-import Loading from "./Loading";
-
+import {motion} from 'framer-motion'
 type Props={}
 function TodoApp({}:Props) {
   const [task, setTask] = useState("");
@@ -10,7 +9,6 @@ function TodoApp({}:Props) {
   const [done, setDone] = useState<boolean[]>([]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [editText, setEditText] = useState("");
-  const [loading,setLoading] = useState(true);
 
   useEffect(()=>{
     document.title = "Dwarka Todo App";
@@ -92,12 +90,12 @@ function TodoApp({}:Props) {
   return (
     <>
         
-      <section className="min-h-screen flex justify-center items-center px-4 py-4 sm:py-18  hover:scale-102 transition-all duration-300">
-      <div className="w-full max-w-sm sm:max-w-md rounded-3xl bg-white/15 backdrop-blur-md border border-white/10 shadow-lg p-6 sm:p-8 overflow-hidden">
+      <section className="min-h-screen flex justify-center items-center px-4 py-2 sm:px-0 sm:py-0  hover:scale-102 transition-all duration-300 ease-in-out font-(--font-poppins)">
+      <div className="w-full max-w-sm sm:max-w-md rounded-3xl bg-black/60 backdrop-blur-md border border-white/60 shadow-[0_8px_25px_rgba(0,0,0,0.6)] p-6 sm:p-8 overflow-hidden">
         <h1
-          className="font-extrabold text-transparent bg-clip-text bg-linear-to-r from-cyan-500 to-pink-500 text-center text-2xl sm:text-3xl mb-6 tracking-widest"
+          className="font-extrabold text-transparent bg-clip-text bg-linear-to-br from-[#38bdf8] to-[#2563eb] text-2xl sm:text-4xl text-center mb-6 tracking-widest "
         >
-          TODO APP
+          TODO <span className="text-transparent bg-clip-text  bg-linear-to-br from-white to-black/10 font-extrabold">APP</span> 
         </h1>
         <div className="flex flex-col sm:flex-row gap-3 mb-6 justify-center items-center">
           <input
@@ -106,25 +104,27 @@ function TodoApp({}:Props) {
             value={task}
             onChange={(e) => setTask(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && addTaskHandler()}
-            className="felx-1 h-14 px-10 rounded-2xl bg-black/50 text-white text-lg placeholder:text-slate-400 border placeholder:text-lg animate-pulse border-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400/60 transition-all duration-300 shadow-lg w-full sm:w-auto"
+            className="felx-1 h-14 px-10  rounded-2xl bg-black/10 text-white text-xl placeholder:text-slate-400 border placeholder:text-lg animate-pulse border-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-300 transform hover:scale-105 transition-all duration-300 ease-in-out  shadow-lg w-full sm:w-auto "
           />
           <div className="">
-            <button
+            <motion.button
               onClick={addTaskHandler}
-              className="h-14 w-14 text-white text-3xl font-bold flex items-center justify-center transform transition duration-300 hover:rotate-180 active:scale-90 cursor-pointer"
+              className="h-14 w-14 text-white text-3xl font-bold flex items-center justify-center transform transition duration-300 hover:rotate-180 cursor-pointer"
+              whileHover={{scale:1.1}}
+              whileTap={{scale:1.9}}
             >
               <IoMdAdd />
-            </button>
+            </motion.button>
           </div>
         </div>
 
         <div className="flex justify-between items-center mb-4">
           <p className="text-white/80 text-sm">
-            Completed:{" "}
+            You have completed
             <span className="font-bold m-2 text-cyan-400">
               {completedCount}
             </span>
-             of {totalCount}
+             of {totalCount} tasks
           </p>
         </div>
 
@@ -183,7 +183,7 @@ function TodoApp({}:Props) {
               type="text"
               value={editText}
               onChange={(e) => setEditText(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && saveEdit()}
+              onKeyDown={(e) => e.key === "Enter" && saveEdit()}
               className="w-full max-w-xs px-4 py-2 rounded-2xl bg-black/50 text-white border border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 transition-all duration-200 text-center"
               autoFocus
             />
@@ -200,9 +200,28 @@ function TodoApp({}:Props) {
         </div>
 
         <div className="mt-4 text-center">
-          <span className=" mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200" onClick={handleClearAll}>
-            Clear All
-          </span>
+          {totalCount > 0 ? (
+            <button
+    onClick={handleClearAll}
+    className="mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200"
+  >
+    Clear All
+  </button>
+          ):(
+            <button
+    onClick={addTaskHandler}
+    className="mt-4 h-14 w-14 bg-slate-500 hover:bg-cyan-600 text-white text-3xl font-bold flex items-center justify-center rounded-full transform transition duration-300 hover:rotate-180 active:scale-90"
+  >
+    <IoMdAdd />
+  </button>
+          )}
+          {/* <span className=" mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200" onClick={handleClearAll}>
+           {totalCount > 0 ? "Clear All":  <button
+              onClick={addTaskHandler}
+              className="h-14 w-14 text-white text-3xl font-bold flex items-center justify-center transform transition duration-300 hover:rotate-180 active:scale-90 cursor-pointer"
+            >
+              <IoMdAdd />
+            </button>} </span> */}
         </div>
       </div>
     </section>

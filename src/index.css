@@ -2,9 +2,27 @@
 
 @layer base {
   body {
-    @apply min-h-screen bg-linear-to-tl 
-     from-10% from-[#5a5a82] via-[#24243e] to-[#141435];
+    @apply min-h-screen bg-linear-to-tr
+    from-cyan-200
+    via-teal-600
+    to-black/90
+    text-white
+    flex
+    justify-center
+    items-center;
   }
+  body.dark {
+    @apply min-h-screen bg-linear-to-tr
+    from-white/10 via-white/10 to-white/10
+    text-white
+    flex
+    justify-center
+    items-center;
+  }
+  /* :root{ */
+    /* --font-sans: 'inter',system-ui, sans-serif; */
+     /* --font-display: "Poppins", sans-serif; */
+  /* } */
 }
 
 
