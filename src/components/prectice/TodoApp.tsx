@@ -43,7 +43,7 @@ function TodoApp({}:Props) {
     console.log(task);
     if (tasks.includes(trimHandle)) {
       setTask("");
-      alert("Task already exists!");
+      alert(`${task} Task already exists!`);
       return;
     }
     setTasks([...tasks, trimHandle]);
@@ -163,18 +163,19 @@ function TodoApp({}:Props) {
             </span>
           </div>
           <div className="flex gap-2">
-            <button
+            <motion.button
               onClick={() => handleEdit(Index)}
-              className="p-2 rounded-full hover:bg-yellow-500/20 transition-all duration-200  text-yellow-400 hover:scale-110 text-xl"
+              className="p-2 rounded-full hover:bg-yellow-500/20 transition-all cursor-pointer duration-200  text-yellow-400 hover:scale-110 text-xl"
+              whileHover={{scale:1.05}}
             >
               <MdEdit />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               onClick={() => handleDelete(Index)}
-              className="p-2 rounded-full hover:bg-red-500/20 transition-all duration-200 text-red-400 hover:scale-110 text-xl"
+              className="p-2 rounded-full hover:bg-red-500/20 transition-all duration-200 cursor-pointer text-red-400 hover:scale-110 text-xl"
             >
               <MdDeleteForever />
-            </button>
+            </motion.button>
           </div>
         </div>
         {editingIndex === Index && (
@@ -184,12 +185,12 @@ function TodoApp({}:Props) {
               value={editText}
               onChange={(e) => setEditText(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && saveEdit()}
-              className="w-full max-w-xs px-4 py-2 rounded-2xl bg-black/50 text-white border border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 transition-all duration-200 text-center"
+              className="w-full max-w-xs px-4 py-2 rounded-2xl bg-black/50 text-white border border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/80 transition-all duration-200 text-center "
               autoFocus
             />
             <button
               onClick={saveEdit}
-              className="ml-2 text-2xl text-green-400 hover:text-green-300 transition-all duration-200 hover:scale-110"
+              className="ml-2 text-2xl text-green-400 hover:text-green-300 transition-all duration-200 hover:scale-110 cursor-pointer"
             >
               <IoMdCheckmarkCircle />
             </button>
@@ -203,20 +204,19 @@ function TodoApp({}:Props) {
           {totalCount > 0 ? (
             <button
     onClick={handleClearAll}
-    className="mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200"
+    className="mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
   >
     Clear All
   </button>
           ):(
             <button
     onClick={addTaskHandler}
-    className="mt-4 h-14 w-14 bg-slate-500 hover:bg-cyan-600 text-white text-3xl font-bold flex items-center justify-center rounded-full transform transition duration-300 hover:rotate-180 active:scale-90"
+    className="mt-4 h-14 w-14 bg-slate-500 hover:bg-cyan-600 text-white text-3xl font-bold flex items-center justify-center rounded-full transform transition duration-300 hover:rotate-180 active:scale-90 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-400"
   >
     <IoMdAdd />
   </button>
           )}
           {/* <span className=" mt-4 w-full sm:w-auto bg-slate-500 hover:bg-cyan-600 text-white font-bold py-2 px-6 rounded-3xl transition-all duration-200" onClick={handleClearAll}>
-           {totalCount > 0 ? "Clear All":  <button
               onClick={addTaskHandler}
               className="h-14 w-14 text-white text-3xl font-bold flex items-center justify-center transform transition duration-300 hover:rotate-180 active:scale-90 cursor-pointer"
             >
