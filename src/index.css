@@ -2,10 +2,12 @@
 
 @layer base {
   body {
-    @apply min-h-screen bg-linear-to-tr
+    @apply min-h-screen 
+    bg-linear-to-tr
+    /* bg-black/90 */
     from-cyan-200
     via-teal-600
-    to-black/90
+    to-black/90 
     text-white
     flex
     justify-center

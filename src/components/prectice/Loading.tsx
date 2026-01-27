@@ -1,5 +1,5 @@
 type Props = {};
-const texts = ["LOADING", "PLEASE WAIT", "JUST A MOMENT"];
+const texts = ["LOADING", "PLEASE WAIT", "JUST A MOMENT","FETCHING DATA","GETTING THINGS READY","HANG ON TIGHT","LOADING DATA"];
 
 export default function Loader({}: Props) {
   return (
